@@ -1,4 +1,4 @@
-# Tooling config for local dev + CI (Databricks runtime ignores this file).
+# Tooling config for local dev (Databricks runtime ignores this file).
 [project]
 name = "ai-consumption-plane"
 version = "1.0.0"

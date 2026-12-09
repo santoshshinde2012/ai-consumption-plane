@@ -1,4 +1,4 @@
-# Enforce quality before code ever reaches CI:  pre-commit install
+# Enforce quality before code ever reaches a commit:  pre-commit install
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.6.9

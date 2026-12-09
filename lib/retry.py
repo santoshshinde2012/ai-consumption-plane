@@ -1,6 +1,6 @@
 """Small resilience helpers — polling and retry with exponential backoff.
 
-Pure Python, no Databricks imports, so it is unit-testable in CI. Used by the
+Pure Python, no Databricks imports, so it is unit-testable. Used by the
 long-running provisioning steps (index readiness, endpoint creation) instead of
 naive fixed-interval ``time.sleep`` loops.
 """

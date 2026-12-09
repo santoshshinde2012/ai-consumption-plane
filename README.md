@@ -98,22 +98,22 @@ No workspace needed for the fast feedback loop:
 ```bash
 make install     # dev dependencies
 make hooks       # optional: pre-commit gates on every commit
-make check       # lint + compile + tests (everything CI runs)
+make check       # lint + compile + tests (lint, compile, unit tests)
 make lock        # optional: pin exact runtime versions -> requirements.lock (needs uv)
 make validate    # optional: validate the Asset Bundle (dev)
 ```
 
-`make help` lists all targets. The same checks run in CI on every push (`.github/workflows/ci.yml`); `make deploy-{dev,staging,prod}` deploys the bundle.
+`make help` lists all targets. There is no hosted CI and GitHub Actions is turned off, so run `make check` yourself; `make deploy-{dev,staging,prod}` deploys the bundle.
 
 ## Deployment & operations
 
 - **Multi-environment bundle.** `databricks.yml` defines `dev` / `staging` / `prod` targets (distinct catalogs), a scheduled refresh **job** (`refresh_cron`, default 06:00 UTC), and pipeline/job **failure notifications** (`notification_email`). Deploy with `databricks bundle deploy -t prod`. Set `run_as` to a service principal in shared environments.
-- **CI gates.** `ci.yml` (lint · compile · tests · `bundle validate`) runs on every push; `eval.yml` runs the retrieval evaluation **nightly and fails on regression** below `EVAL_MIN_HIT_RATE` / `EVAL_MIN_GROUNDEDNESS`. Both self-skip until you add `DATABRICKS_HOST` / `DATABRICKS_TOKEN` repo secrets (OIDC preferred).
+- **Quality gates.** `make check` (lint · compile · tests) and `make validate` (`bundle validate`) run locally. `04_evaluation/retrieval_eval.py` **fails on regression** below `EVAL_MIN_HIT_RATE` / `EVAL_MIN_GROUNDEDNESS` when `EVAL_ENFORCE_THRESHOLDS` is on.
 - **Config safety.** `config.validate()` runs at the top of every entrypoint — a bad enum, empty name, or nonsensical chunk size fails immediately, not 30 minutes into an index build.
 - **Idempotency & resilience.** Existence is checked explicitly (`list_*`, `tableExists`, `get_online_store`) rather than by matching error strings; long waits use capped exponential backoff (`lib/retry.py`).
 - **Monitoring.** Wire the queries in `01_pipeline/monitoring_alerts.sql` as Databricks SQL Alerts (expectation failures, parse errors, index staleness, empty-retrieval canary).
 - **Deletion / RTBF.** `05_verify_and_cleanup/delete_document.py` purges a document's chunks in Silver, syncs the index, and asserts it's no longer retrievable — test it before the first legal request.
-- **Secrets.** Runtime credentials come from a Databricks secret scope via `lib/secrets.py` (env-var fallback for CI), never from `config.py`.
+- **Secrets.** Runtime credentials come from a Databricks secret scope via `lib/secrets.py` (env-var fallback for tests), never from `config.py`.
 
 ## Design decisions (read before running)
 
@@ -140,7 +140,7 @@ The vector search **endpoint** and any **online feature store** bill while they 
 - `04_evaluation` — retrieval quality: hit-rate tuning + MLflow groundedness with regression thresholds
 - `05_verify_and_cleanup` — health check, right-to-be-forgotten deletion path, cost teardown
 - `lib` — pure, unit-tested helpers: chunking, PII redaction, AI Search client factory, retry/backoff, secrets
-- `tests` / `.github` — unit tests (chunking, config, pii, retry) and CI (`ci.yml` gate + nightly `eval.yml` regression), CODEOWNERS, PR template
+- `tests` / `.github` — unit tests (chunking, config, pii, retry), CODEOWNERS, PR template
 - `config.py` · `databricks.yml` · `Makefile` · `.pre-commit-config.yaml` · `pyproject.toml` — config, multi-env bundle, dev/ops targets, hooks, tooling
 - `SECURITY.md` · `CHANGELOG.md` · `LICENSE` — security model, history, license
 
@@ -153,12 +153,11 @@ Much of the hardening is already built in:
 - **PII redaction on both chunk paths** — `config.PII_ENGINE` = `regex` (baseline) or native `ai_mask` (production); nothing raw reaches an embedding. See `lib/pii.py` and [`SECURITY.md`](SECURITY.md).
 - **Tested right-to-be-forgotten** — `05_verify_and_cleanup/delete_document.py` purges chunks, syncs the index, and asserts the doc is gone.
 - **Multi-environment deploy** — `databricks.yml` `dev`/`staging`/`prod` targets, a scheduled refresh job, and failure notifications.
-- **CI gates** — `ci.yml` (lint · compile · tests · `bundle validate`) plus nightly `eval.yml` that fails on retrieval regression.
+- **Quality gates** — `make check` and `make validate` locally, plus the retrieval evaluation that fails on regression.
 - **Monitoring** — `01_pipeline/monitoring_alerts.sql` to wire as SQL Alerts; **pre-commit** (ruff + gitleaks) blocks secrets before they land.
 
 What still needs **your environment** (config/credentials, not code):
 
-- **Add repo secrets** — `DATABRICKS_HOST` + OIDC federation (or `DATABRICKS_TOKEN`); until then both CI jobs self-skip.
 - **Verify & lock dependencies** — some packages/models track the newest Databricks surface (`databricks-ai-search`, `databricks-mcp`, `databricks-qwen3-embedding-0-6b`, `databricks-claude-sonnet-4-6`). Confirm availability in your workspace/region, then `make lock`.
 - **Turn on production PII** — set `PII_ENGINE = "ai_mask"` and eyeball masked output on real documents (default `regex` avoids token cost).
 - **Beta functions** — validate `ai_prep_search` (DBR 18.2+) / v2 `ai_extract` output before flipping `USE_AI_PREP_SEARCH`. The deterministic manual chunker is the safe default.

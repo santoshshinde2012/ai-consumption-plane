@@ -81,7 +81,7 @@ AGENT_GROUP = "support-agents"                 # UC group the grants in 04_grant
 # --- Evaluation ---------------------------------------------------------------
 EVAL_TOP_K = 5
 LLM_ENDPOINT = "databricks-claude-sonnet-4-6"  # any Foundation Model API chat endpoint
-# Regression gates for the nightly retrieval evaluation (CI fails below these).
+# Regression gates for the nightly retrieval evaluation (the evaluation run fails below these).
 EVAL_ENFORCE_THRESHOLDS = True
 EVAL_MIN_HIT_RATE = 0.80                        # hit-rate@k for HYBRID
 EVAL_MIN_GROUNDEDNESS = 0.80                     # mean RetrievalGroundedness

@@ -1,7 +1,7 @@
 """Pure, dependency-free chunking + PII-redaction logic.
 
 This module has NO Spark/Databricks imports on purpose so it can be unit
-tested in CI on a plain Python runtime (see ``tests/test_chunking.py``).
+tested on a plain Python runtime (see ``tests/test_chunking.py``).
 
 ``01_pipeline/silver_docs.py`` inlines the same algorithm (it must stay
 self-contained to be guaranteed-runnable inside a Lakeflow pipeline where the
