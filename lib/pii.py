@@ -10,7 +10,7 @@ inside a vector, deletion is much harder. Two engines, chosen by config.PII_ENGI
     but a regex cannot. Costs AI_FUNCTIONS tokens; recommended for production.
 
 This module is pure (no Spark imports) so the regex engine and the SQL-expression
-builder are unit-testable in CI. The pipeline applies whichever engine is active.
+builder are unit-testable. The pipeline applies whichever engine is active.
 """
 from __future__ import annotations
 

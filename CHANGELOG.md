@@ -6,6 +6,10 @@ date-based releases.
 
 ## [Unreleased]
 
+### Removed
+- GitHub Actions workflows (`ci.yml`, `eval.yml`). Run `make check` and `make validate` locally; the
+  evaluation gate stays in `04_evaluation/retrieval_eval.py`.
+
 ### Added — security & DX
 - Production PII redaction: `lib/pii.py` with `regex` and native `ai_mask`
   engines (`config.PII_ENGINE`), applied to **both** chunk paths — closes the

@@ -2,7 +2,7 @@
 
 Keep credentials (external API keys, tokens) out of source and out of config.py.
 On Databricks, ``dbutils.secrets.get`` reads from a scope; locally this falls
-back to environment variables so the same code runs in tests/CI.
+back to environment variables so the same code runs in tests.
 
 Create a scope once:
     databricks secrets create-scope eshop
@@ -17,7 +17,7 @@ def get_secret(key: str, scope: str | None = None, default: str | None = None) -
     """Return a secret from the Databricks scope, else env var, else default.
 
     Env fallback key is the upper-cased ``key`` (e.g. ``some_api_key`` →
-    ``SOME_API_KEY``), so CI can inject the same value without a workspace.
+    ``SOME_API_KEY``), so tests can inject the same value without a workspace.
     """
     scope = scope or os.environ.get("DATABRICKS_SECRET_SCOPE", "eshop")
     try:

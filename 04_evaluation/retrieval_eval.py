@@ -115,7 +115,7 @@ def _groundedness_mean(res) -> float | None:
     return None
 
 
-# --- Regression gate: fail the (CI) run when quality drops below contract -------
+# --- Regression gate: fail the run when quality drops below contract -------
 if config.EVAL_ENFORCE_THRESHOLDS:
     failures = []
     hybrid = hit_rates.get("HYBRID", 0.0)

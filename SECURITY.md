@@ -26,9 +26,8 @@ acknowledge within a few business days.
   retrievable. Run it once before your first real deletion request.
 
 - **Secrets never live in source.** Runtime credentials come from a Databricks
-  secret scope via [`lib/secrets.py`](lib/secrets.py) (env-var fallback for CI).
-  CI authenticates to Databricks via OIDC federation (`id-token: write`) or a
-  repo-scoped PAT; no long-lived credentials are committed. `gitleaks` runs as a
+  secret scope via [`lib/secrets.py`](lib/secrets.py) (env-var fallback for tests).
+  No long-lived credentials are committed. `gitleaks` runs as a
   pre-commit hook to block accidental secret commits.
 
 ## Hardening checklist before production
@@ -36,6 +35,5 @@ acknowledge within a few business days.
 - Scope [`03_agents/04_grants.sql`](03_agents/04_grants.sql) to real groups; run
   a `SHOW GRANTS` review on the `products` schema.
 - Set `PII_ENGINE = "ai_mask"` and validate masked output on real documents.
-- Configure OIDC federation (or rotate the PAT) for CI; enable branch protection
-  requiring the CI checks.
+- Rotate any personal access token you use, and enable branch protection.
 - Run bundles as a service principal (`run_as`) in shared/prod environments.

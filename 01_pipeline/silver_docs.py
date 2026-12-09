@@ -25,7 +25,7 @@ the vector index config is identical either way:
 
 The pure chunking logic below mirrors lib/chunking.py so this file is
 self-contained and guaranteed-runnable inside Lakeflow (where the repo root may
-not be on sys.path). lib/chunking.py is unit-tested in CI — KEEP THE TWO IN SYNC.
+not be on sys.path). lib/chunking.py is unit-tested (make test) — KEEP THE TWO IN SYNC.
 """
 import hashlib
 import json

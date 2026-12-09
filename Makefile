@@ -26,7 +26,7 @@ test:  ## Run unit tests
 compile:  ## Syntax-check every source file (no Spark needed)
 	python -m compileall -q $(SRC)
 
-check: lint compile test  ## Everything CI runs locally
+check: lint compile test  ## Lint, compile and unit tests
 
 lock:  ## Pin exact runtime versions into requirements.lock (needs `uv`)
 	uv pip compile requirements.txt -o requirements.lock
