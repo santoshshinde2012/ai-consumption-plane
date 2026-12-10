@@ -66,7 +66,7 @@ check(
     + " hit(s)",
 )
 
-print("\n=== AI CONSUMPTION PLANE — VERIFY ===")
+print("\n=== AI CONSUMPTION PLANE: VERIFY ===")
 for status, line in checks:
     print(f"[{status}] {line}")
 failed = [line for status, line in checks if status == "FAIL"]

@@ -40,7 +40,7 @@ VS_INDEX = f"{PRODUCTS_SCHEMA}.support_docs_index"
 EMBEDDING_MODEL = "databricks-qwen3-embedding-0-6b"
 INDEX_PRIMARY_KEY = "chunk_id"
 EMBEDDING_SOURCE_COLUMN = "chunk_to_embed"     # context-enriched text (from ai_prep_search)
-# The chunk table's column contract — both chunking paths must emit exactly these.
+# The chunk table's column contract: both chunking paths must emit exactly these.
 CHUNK_COLUMNS = ["chunk_id", "chunk_content", "chunk_to_embed", "chunk_position", "source_uri", "path"]
 # Columns requested at query time. source_uri + chunk_position are the citation anchors.
 INDEX_QUERY_COLUMNS = ["chunk_id", "chunk_content", "source_uri", "chunk_position"]
@@ -49,7 +49,7 @@ INDEX_QUERY_COLUMNS = ["chunk_id", "chunk_content", "source_uri", "chunk_positio
 # ai_prep_search is Beta and requires DBR 18.2+; default False = deterministic
 # manual chunker (always runs, any supported runtime). Both paths emit the same
 # columns so the index config below is identical either way.
-# NOTE: mirrored in 01_pipeline/silver_docs.py — keep in sync.
+# NOTE: mirrored in 01_pipeline/silver_docs.py: keep in sync.
 USE_AI_PREP_SEARCH = False
 CHUNK_SIZE_CHARS = 1000
 CHUNK_OVERLAP_CHARS = 150
@@ -145,7 +145,7 @@ def require_genie_space() -> str:
     """Return GENIE_SPACE_ID or raise a clear message (it's set out-of-band)."""
     if not GENIE_SPACE_ID:
         raise ValueError(
-            "GENIE_SPACE_ID is empty — create the Genie Space "
+            "GENIE_SPACE_ID is empty, create the Genie Space "
             "(03_agents/02_genie_space.md or 06_create_genie_space.py) and set it in config.py"
         )
     return GENIE_SPACE_ID

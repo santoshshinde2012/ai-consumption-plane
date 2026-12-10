@@ -11,13 +11,13 @@ acknowledge within a few business days.
 - **Authorization is Unity Catalog, not application code.** Agents reach data
   through managed MCP servers with on-behalf-of-user auth, so the caller's own
   UC permissions apply on every call. The complete agent capability surface is
-  the grants in [`03_agents/04_grants.sql`](03_agents/04_grants.sql) — review it
+  the grants in [`03_agents/04_grants.sql`](03_agents/04_grants.sql): review it
   as security-sensitive; that grant is exactly what your agents can do. Nothing
   in `eshop.silver` is reachable unless a grant says so.
 
 - **PII is redacted in Silver, before embedding.** `config.PII_ENGINE` selects
   `regex` (baseline) or the native `ai_mask` (production, masks person/address/
-  etc.). Both chunk paths — manual and `ai_prep_search` — pass through redaction,
+  etc.). Both chunk paths: manual and `ai_prep_search`: pass through redaction,
   so raw personal data never enters an embedding. See [`lib/pii.py`](lib/pii.py).
 
 - **Right to be forgotten is exercised, not assumed.**

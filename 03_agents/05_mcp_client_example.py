@@ -5,7 +5,7 @@
 # COMMAND ----------
 """Consumer side · connect an agent to a managed MCP server. Zero glue code.
 
-"Zero glue code" is checkable — this is the ENTIRE integration layer for the
+"Zero glue code" is checkable: this is the ENTIRE integration layer for the
 unstructured-retrieval tool. Tool discovery and the tool schema come from the
 platform; these same ~10 lines are identical in LangGraph, the OpenAI Agents
 SDK, or any MCP-capable framework.
@@ -37,5 +37,5 @@ result = mcp.call_tool(
 )
 print("".join(c.text for c in result.content))
 
-# The other two managed-MCP servers work the same way — only the server_url path
+# The other two managed-MCP servers work the same way: only the server_url path
 # changes: /api/2.0/mcp/genie/{space_id} and /api/2.0/mcp/functions/{catalog}/{schema}.

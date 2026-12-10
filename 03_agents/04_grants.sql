@@ -3,7 +3,7 @@
 --
 -- Managed MCP servers enforce on-behalf-of-user auth: when an agent calls a
 -- tool for a user, the user's own Unity Catalog permissions apply. So the agent
--- group's grants are exactly what the agent can do — no prompt-engineered
+-- group's grants are exactly what the agent can do, no prompt-engineered
 -- guardrails, no application-code checks.
 --
 -- Note: there is no special "index" securable. An AI Search index is a
@@ -24,4 +24,4 @@ GRANT EXECUTE     ON FUNCTION eshop.products.lookup_customer_features  TO `suppo
 GRANT SELECT      ON VIEW    eshop.products.sales_metrics             TO `support-agents`;
 GRANT SELECT      ON TABLE   eshop.products.daily_sales               TO `support-agents`;
 
--- A member of `support-agents` reaches NOTHING in eshop.silver — no grant says so.
+-- A member of `support-agents` reaches NOTHING in eshop.silver, no grant says so.

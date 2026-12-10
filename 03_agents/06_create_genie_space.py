@@ -7,7 +7,7 @@
 
 Genie Space management is a newer, evolving API surface. This script attempts
 the SDK/REST call and, if the endpoint isn't available in your workspace/SDK
-version, prints the exact manual steps (02_genie_space.md) instead of failing —
+version, prints the exact manual steps (02_genie_space.md) instead of failing,
 so the plane stays reproducible without pretending an API exists that doesn't.
 
 On success it prints the space_id to paste into config.GENIE_SPACE_ID.
@@ -47,7 +47,7 @@ except Exception as e:
     print(
         "Programmatic Genie Space creation isn't available here "
         f"({type(e).__name__}: {e}).\n"
-        "Create it via the UI per 03_agents/02_genie_space.md — add "
+        "Create it via the UI per 03_agents/02_genie_space.md, add "
         f"{config.METRIC_VIEW} and {config.MART_VIEW}, then set config.GENIE_SPACE_ID."
     )
 

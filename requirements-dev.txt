@@ -1,5 +1,5 @@
 # Dev only. Intentionally does NOT pull in requirements.txt: the unit tests
-# cover lib/ (pure Python, no Spark/Databricks), and `make compile` syntax-checks the rest —
+# cover lib/ (pure Python, no Spark/Databricks), and `make compile` syntax-checks the rest,
 # so local checks stay fast and never need the heavy Databricks runtime packages.
 pytest>=8.0
 ruff>=0.6

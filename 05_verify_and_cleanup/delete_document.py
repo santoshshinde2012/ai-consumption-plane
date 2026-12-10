@@ -8,12 +8,12 @@
 Because chunks never leave Unity Catalog governance and the index syncs from the
 chunks table via Change Data Feed, deletion is: (1) delete the doc's chunks in
 Silver, (2) trigger an index sync, (3) verify the chunk is no longer retrievable.
-Test this path ONCE before the first legal request — a deletion story you have
+Test this path ONCE before the first legal request: a deletion story you have
 never exercised is not a deletion story.
 
 Usage: set DOC to the filename (or any source_uri substring) to purge.
 NOTE: if the source PDF is still in the Bronze volume, the streaming pipeline
-will re-ingest and re-chunk it on the next run — delete the volume file too for a
+will re-ingest and re-chunk it on the next run: delete the volume file too for a
 permanent removal. This script proves the index-sync half of the contract.
 """
 import config

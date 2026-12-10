@@ -1,4 +1,4 @@
-"""Unit tests for lib/chunking.py — the retrieval product's quality contract
+"""Unit tests for lib/chunking.py: the retrieval product's quality contract
 starts here (deterministic chunking + PII redaction), runnable without
 Spark or a Databricks workspace.
 """

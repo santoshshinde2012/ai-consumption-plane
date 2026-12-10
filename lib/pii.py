@@ -1,11 +1,11 @@
-"""PII redaction — baseline regex and production-grade native ``ai_mask``.
+"""PII redaction: baseline regex and production-grade native ``ai_mask``.
 
 Redaction happens in Silver, BEFORE anything is embedded: once personal data is
 inside a vector, deletion is much harder. Two engines, chosen by config.PII_ENGINE:
 
-  * ``regex``  — fast, deterministic, zero cost, no external calls. Catches emails
+  * ``regex`` : fast, deterministic, zero cost, no external calls. Catches emails
     and phone numbers. The safe default; runs anywhere.
-  * ``ai_mask`` — the Databricks-native AI function ``ai_mask(content, labels)``,
+  * ``ai_mask``: the Databricks-native AI function ``ai_mask(content, labels)``,
     which masks named entity types (person, address, etc.) an LLM can recognize
     but a regex cannot. Costs AI_FUNCTIONS tokens; recommended for production.
 
