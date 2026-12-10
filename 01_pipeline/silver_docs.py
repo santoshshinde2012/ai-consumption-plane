@@ -1,20 +1,20 @@
 """Silver (unstructured) · parse → enrich → chunk.
 
-Parsing, enrichment, and chunking are Silver-class transformations — to
+Parsing, enrichment, and chunking are Silver-class transformations: to
 documents what deduplication and normalization are to rows. They run inside
 the same declarative pipeline as the structured path.
 
-Tables declared here (all streaming — @dp.table):
-  1. support_docs_parsed   — ai_parse_document(content, map('version','2.0')) → VARIANT
+Tables declared here (all streaming: @dp.table):
+  1. support_docs_parsed  : ai_parse_document(content, map('version','2.0')) → VARIANT
      (document{pages,elements}, error_status, metadata; each element carries
      type/content/confidence/bbox).
-  2. support_docs_enriched — ai_classify + ai_extract (v2 signatures accept the
+  2. support_docs_enriched: ai_classify + ai_extract (v2 signatures accept the
      parsed VARIANT directly) → ONE structured row per document. "One document
      in, two data shapes out." Gated by ENABLE_ENRICHMENT.
-  3. support_chunks        — retrieval-ready chunks; Change Data Feed ON (required
+  3. support_chunks       : retrieval-ready chunks; Change Data Feed ON (required
      by a Delta Sync index on a standard endpoint).
 
-Two chunking paths, chosen by USE_AI_PREP_SEARCH — BOTH emit the same columns so
+Two chunking paths, chosen by USE_AI_PREP_SEARCH: BOTH emit the same columns so
 the vector index config is identical either way:
     chunk_id · chunk_content · chunk_to_embed · chunk_position · source_uri · path
   * False (default): deterministic manual chunker. Any supported runtime.
@@ -25,7 +25,7 @@ the vector index config is identical either way:
 
 The pure chunking logic below mirrors lib/chunking.py so this file is
 self-contained and guaranteed-runnable inside Lakeflow (where the repo root may
-not be on sys.path). lib/chunking.py is unit-tested (make test) — KEEP THE TWO IN SYNC.
+not be on sys.path). lib/chunking.py is unit-tested (make test): KEEP THE TWO IN SYNC.
 """
 import hashlib
 import json
@@ -35,7 +35,7 @@ from pyspark import pipelines as dp
 from pyspark.sql import functions as F
 from pyspark.sql import types as T
 
-# --- Config (keep in sync with config.py — pipeline files run standalone) -----
+# --- Config (keep in sync with config.py: pipeline files run standalone) -----
 USE_AI_PREP_SEARCH = False
 ENABLE_ENRICHMENT = True
 PII_ENGINE = "regex"                 # "regex" (baseline) | "ai_mask" (native, production)
@@ -46,7 +46,7 @@ CHUNK_OVERLAP_CHARS = 150
 MIN_CHUNK_CHARS = 50
 
 # ---------------------------------------------------------------------------
-# 1) Parse — one expression, binary document → structured VARIANT.
+# 1) Parse: one expression, binary document → structured VARIANT.
 # ---------------------------------------------------------------------------
 @dp.table(
     comment="CONTRACT: structured parse of every Bronze document; elements + confidence + bounding boxes."
@@ -60,7 +60,7 @@ def support_docs_parsed():
 
 
 # ---------------------------------------------------------------------------
-# 2) Enrich (optional) — ai_classify + ai_extract → one structured row/doc.
+# 2) Enrich (optional): ai_classify + ai_extract → one structured row/doc.
 #     v2 signatures take the parsed VARIANT directly; results wrap in :response.
 # ---------------------------------------------------------------------------
 if ENABLE_ENRICHMENT:
@@ -93,7 +93,7 @@ if ENABLE_ENRICHMENT:
 
 
 # ---------------------------------------------------------------------------
-# Pure helpers for the manual chunker (mirror of lib/chunking.py — keep in sync).
+# Pure helpers for the manual chunker (mirror of lib/chunking.py: keep in sync).
 # ---------------------------------------------------------------------------
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
@@ -103,7 +103,7 @@ _PAGE_KEYS = ("page_id", "page_number", "page", "page_no", "pageIndex")
 
 
 def _redact(text: str) -> str:
-    """PII redaction BEFORE embedding — protects the deletion story downstream."""
+    """PII redaction BEFORE embedding: protects the deletion story downstream."""
     text = _EMAIL.sub("[EMAIL]", text)
     text = _PHONE.sub("[PHONE]", text)
     return text
@@ -221,7 +221,7 @@ def _apply_pii(df, already_regex: bool):
 
     ai_mask (native, production) always runs when selected. Otherwise the regex
     engine runs here unless the text was already regex-redacted upstream (manual
-    path) — this is what closes the gap for the ai_prep_search path, which
+    path): this is what closes the gap for the ai_prep_search path, which
     produces raw text with no redaction of its own.
     """
     cols = ("chunk_content", "chunk_to_embed")
@@ -236,7 +236,7 @@ def _apply_pii(df, already_regex: bool):
 
 
 # ---------------------------------------------------------------------------
-# 3) Chunk — CDF ON (required by the standard-endpoint Delta Sync vector index).
+# 3) Chunk: CDF ON (required by the standard-endpoint Delta Sync vector index).
 # ---------------------------------------------------------------------------
 @dp.table(
     comment="CONTRACT: retrieval-ready chunks with citations (source_uri, chunk_position); PII redacted; CDF on for index sync.",
@@ -265,10 +265,10 @@ def support_chunks():
                  LATERAL variant_explode(p.result:document.contents) AS chunk
             """
         )
-        # ai_prep_search emits raw text — redact before it reaches the index.
+        # ai_prep_search emits raw text: redact before it reaches the index.
         return _apply_pii(prepped, already_regex=False)
 
-    # Manual fallback — deterministic, any runtime. Produces the SAME columns.
+    # Manual fallback: deterministic, any runtime. Produces the SAME columns.
     parsed = spark.readStream.table("support_docs_parsed")
     exploded = parsed.select(
         "path", F.explode(extract_pages_udf(F.to_json("parsed"))).alias("pg")

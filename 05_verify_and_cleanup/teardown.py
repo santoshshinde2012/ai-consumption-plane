@@ -3,10 +3,10 @@
 # MAGIC %restart_python
 
 # COMMAND ----------
-"""Teardown — stops all ongoing costs. Destructive; read the flags.
+"""Teardown: stops all ongoing costs. Destructive; read the flags.
 
 Deletes the vector index and endpoint and (if it exists) the Lakebase online
-store — the assets that bill while idle — then drops the schemas.
+store, the assets that bill while idle, then drops the schemas.
 Set DROP_CATALOG=True to remove everything.
 """
 import config

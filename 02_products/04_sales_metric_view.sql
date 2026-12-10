@@ -1,5 +1,5 @@
 -- ============================================================================
--- Product 4 · Metric view — measures defined once, resolved identically by
+-- Product 4 · Metric view: measures defined once, resolved identically by
 -- dashboards, notebooks, and Genie/agents (synonyms = agent metadata).
 -- DDL per https://docs.databricks.com/aws/en/business-semantics/metric-views/
 -- Requires DBR 17.3+ compute.

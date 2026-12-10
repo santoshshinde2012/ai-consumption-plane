@@ -9,7 +9,7 @@ requires-python = ">=3.10"
 line-length = 100
 target-version = "py310"
 # Pipeline files reference Spark's injected `spark`/`display` globals and use
-# Databricks notebook magics in comments — keep lint focused on real issues.
+# Databricks notebook magics in comments, keep lint focused on real issues.
 extend-exclude = []
 
 [tool.ruff.lint]

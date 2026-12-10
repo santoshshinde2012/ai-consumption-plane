@@ -4,7 +4,7 @@
 # MAGIC %restart_python
 
 # COMMAND ----------
-"""Product 3 · Vector index (RAG) — endpoint + Delta Sync index, idempotent.
+"""Product 3 · Vector index (RAG): endpoint + Delta Sync index, idempotent.
 
 Managed embeddings keep the index in sync with the chunks table and are
 required by the managed MCP AI Search server. The index embeds the
@@ -97,6 +97,6 @@ for row in hits.get("result", {}).get("data_array", []):
     print(f"- {r['source_uri']} #{r['chunk_position']} :: {str(r['chunk_content'])[:80]}…")
 
 # One more quality notch (optional): the built-in reranker is a single extra
-# argument — ~10% relevance lift for ~1.5s added latency, per the docs.
+# argument: ~10% relevance lift for ~1.5s added latency, per the docs.
 #   from databricks.ai_search.reranker import DatabricksReranker
 #   index.similarity_search(..., reranker=DatabricksReranker(columns_to_rerank=["chunk_content"]))

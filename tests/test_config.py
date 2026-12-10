@@ -1,4 +1,4 @@
-"""Tests for config.validate() — fail fast on a misconfigured plane."""
+"""Tests for config.validate(): fail fast on a misconfigured plane."""
 import importlib
 import sys
 from pathlib import Path

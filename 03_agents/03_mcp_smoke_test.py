@@ -5,10 +5,10 @@
 # COMMAND ----------
 """Agent exposure · verify the three tool surfaces and print your MCP URLs.
 
-Managed MCP servers are hosted by Databricks and governed by Unity Catalog —
+Managed MCP servers are hosted by Databricks and governed by Unity Catalog,
 this script does not create anything; it confirms the assets exist and gives
 you the exact URLs to plug into an MCP client (AI Playground, Claude Desktop,
-Cursor, or agent code — see 05_mcp_client_example.py). Docs:
+Cursor, or agent code: see 05_mcp_client_example.py). Docs:
 https://docs.databricks.com/aws/en/generative-ai/mcp/managed-mcp
 """
 from databricks.sdk import WorkspaceClient

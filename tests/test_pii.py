@@ -1,4 +1,4 @@
-"""Tests for lib/pii.py — redaction is the deletion story's first line."""
+"""Tests for lib/pii.py: redaction is the deletion story's first line."""
 import sys
 from pathlib import Path
 

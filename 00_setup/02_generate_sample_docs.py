@@ -85,4 +85,4 @@ for filename, (title, lines) in DOCS.items():
     write_pdf(target, title, lines)
     print(f"wrote {target}")
 
-print(f"\nDone. {len(DOCS)} PDFs in {config.DOCS_VOLUME_PATH} — run the pipeline next.")
+print(f"\nDone. {len(DOCS)} PDFs in {config.DOCS_VOLUME_PATH}, run the pipeline next.")

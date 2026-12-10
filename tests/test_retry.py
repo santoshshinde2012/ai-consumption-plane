@@ -1,4 +1,4 @@
-"""Tests for lib/retry.py — polling and retry with backoff."""
+"""Tests for lib/retry.py: polling and retry with backoff."""
 import sys
 from pathlib import Path
 

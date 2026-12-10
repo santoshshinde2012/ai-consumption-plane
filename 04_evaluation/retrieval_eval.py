@@ -6,9 +6,9 @@
 """Evaluation · retrieval quality as a contract.
 
 Two loops:
-  A) TUNING  — hit-rate@k for HYBRID vs pure-ANN against a ground-truth set
+  A) TUNING , hit-rate@k for HYBRID vs pure-ANN against a ground-truth set
      (one knob at a time; let the metrics decide). Logged to MLflow runs.
-  B) JUDGING — MLflow 3 RetrievalGroundedness over a traced retriever span,
+  B) JUDGING, MLflow 3 RetrievalGroundedness over a traced retriever span,
      with real Foundation-Model-API generation grounded on retrieved context.
 Docs: https://docs.databricks.com/aws/en/mlflow3/genai/
 """
@@ -100,7 +100,7 @@ results = mlflow.genai.evaluate(
     predict_fn=rag_answer,  # inputs keys map to predict_fn kwargs
     scorers=[RetrievalGroundedness()],
 )
-print("Groundedness evaluation complete — open the MLflow experiment UI for per-question scores.")
+print("Groundedness evaluation complete, open the MLflow experiment UI for per-question scores.")
 
 
 def _groundedness_mean(res) -> float | None:

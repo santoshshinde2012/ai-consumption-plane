@@ -3,17 +3,17 @@
 # MAGIC %restart_python
 
 # COMMAND ----------
-"""Product 2 · Customer feature set (ML) — offline table, idempotent.
+"""Product 2 · Customer feature set (ML): offline table, idempotent.
 
 Any Unity Catalog Delta table with a primary key is a feature table:
 https://docs.databricks.com/aws/en/machine-learning/feature-store/uc/feature-tables-uc
 
 Production upgrades (documented, optional):
   * Designate a TIMESERIES column IN THE PRIMARY KEY (the TIMESERIES designation,
-    not merely a timestamp in the key — without it the as-of join matches exact
+    not merely a timestamp in the key: without it the as-of join matches exact
     timestamps only) for point-in-time-correct training joins that prevent label
     leakage: https://docs.databricks.com/aws/en/machine-learning/feature-store/concepts
-  * Publish into a Lakebase-backed Online Feature Store for millisecond serving —
+  * Publish into a Lakebase-backed Online Feature Store for millisecond serving,
     see 02b_online_feature_store.py.
 """
 from databricks.feature_engineering import FeatureEngineeringClient
@@ -41,7 +41,7 @@ customer_features = (
 # create the feature table the first time, merge fresh values on every re-run.
 if spark.catalog.tableExists(config.FEATURES_TABLE):
     fe.write_table(name=config.FEATURES_TABLE, df=customer_features, mode="merge")
-    print(f"{config.FEATURES_TABLE} exists — merged fresh feature values")
+    print(f"{config.FEATURES_TABLE} exists, merged fresh feature values")
 else:
     fe.create_table(
         name=config.FEATURES_TABLE,

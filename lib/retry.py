@@ -1,4 +1,4 @@
-"""Small resilience helpers — polling and retry with exponential backoff.
+"""Small resilience helpers: polling and retry with exponential backoff.
 
 Pure Python, no Databricks imports, so it is unit-testable. Used by the
 long-running provisioning steps (index readiness, endpoint creation) instead of
@@ -26,7 +26,7 @@ def wait_until(
 
     ``check`` returns the result when ready, or a falsy value to keep waiting.
     Raises ``TimeoutError`` if the deadline passes first. ``on_wait`` (if given)
-    is called with the next sleep interval — useful for progress logging.
+    is called with the next sleep interval: useful for progress logging.
     """
     deadline = time.monotonic() + timeout_s
     delay = interval_s
